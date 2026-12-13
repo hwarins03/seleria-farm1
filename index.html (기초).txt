@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>SELERIA FARM | 셀레리아팜 공식 홈페이지</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body data-theme="dark">
+
+  <!-- 01. HEADER & NAVIGATION -->
+  <header class="site-header" id="siteHeader">
+    <a href="#home" data-spa-view="home" class="logo">SELERIA FARM</a>
+
+    <nav class="main-nav" id="mainNav" aria-label="주요 메뉴">
+      <a href="#notices" data-spa-view="notices">공지사항</a>
+      <a href="#events" data-spa-view="events">이벤트</a>
+      <a href="#community" data-spa-view="community">유저소통</a>
+      <a href="#support" data-spa-view="support">문의</a>
+      <a href="#guide" data-spa-view="guide">게임가이드</a>
+      <a href="#staff-guide" data-spa-view="staff-guide" id="navGuideMenu" hidden>GUIDE</a>
+      <a href="#admin" data-spa-view="admin" id="navAdminMenu" hidden>서버운영진</a>
+    </nav>
+
+    <div class="header-actions">
+      <div class="notification-wrapper" id="notificationWrapper" hidden>
+        <button type="button" class="icon-button" id="notificationBellBtn" aria-label="알림" aria-expanded="false">🔔</button>
+        <span class="notification-badge" id="notificationBadge" hidden>0</span>
+        <div class="notification-dropdown" id="notificationDropdown" hidden>
+          <div class="notification-dropdown-header">
+            <span>NOTIFICATIONS</span>
+            <div style="display:flex;gap:8px;">
+              <button type="button" id="enablePushBtn" style="border:0;background:transparent;color:var(--accent);font-size:0.72rem;">푸시 설정</button>
+              <button type="button" id="markAllReadBtn" style="border:0;background:transparent;color:var(--accent);font-size:0.72rem;">모두 읽음</button>
+            </div>
+          </div>
+          <div id="notificationList">
+            <div class="notification-empty">새로운 알림이 없습니다.</div>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="icon-button" id="themeToggle" aria-label="테마 전환">☼</button>
+      <button type="button" class="header-button" id="openAuthBtn">LOGIN</button>
+      <button type="button" class="header-button" id="openProfileBtn" hidden>MY PAGE</button>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="메뉴 열기" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <!-- 02. MAIN SPA VIEWS -->
+  <main>
+    <!-- [VIEW 1] 홈 화면 -->
+    <div id="view-home">
+      <section class="hero-section">
+        <div class="hero-content">
+          <p class="hero-eyebrow">MINECRAFT BEDROCK · LIFE &amp; ADVENTURE SERVER</p>
+          <div class="celestial-circle">
+            <div class="diamond-icon"></div>
+            <h1 class="hero-title">SELERIA</h1>
+            <p class="hero-subtitle">FARM</p>
+            <div class="divider-line"><span></span></div>
+            <p class="hero-description">
+              사계절이 흐르는 별빛 농장에서<br />
+              나만의 이야기와 모험을 시작하세요.
+            </p>
+          </div>
+          <a href="#guide" data-spa-view="guide" class="hero-button">EXPLORE GUIDE</a>
+        </div>
+      </section>
+
+      <section class="content-section">
+        <div class="section-heading">
+          <span>ANNOUNCEMENTS</span>
+          <h2>최신 공지사항</h2>
+          <p>셀레리아팜의 새로운 소식과 업데이트를 확인하세요.</p>
+        </div>
+        <div id="homeNoticePreviewList" class="content-grid">
+          <div class="empty-state">공지사항을 불러오는 중입니다...</div>
+        </div>
+      </section>
+
+      <section class="content-section">
+        <div class="section-heading">
+          <span>CONTENTS</span>
+          <h2>주요 콘텐츠</h2>
+          <p>카드를 클릭하면 콘텐츠 상세 안내를 확인할 수 있습니다.</p>
+        </div>
+        <div class="content-grid">
+          <div class="content-card clickable-card" data-content-key="farming" role="button" tabindex="0">
+            <span>01 · FARMING</span>
+            <h3>계절 농사</h3>
+            <p>봄·여름·가을·겨울 계절에 맞춰 특산 작물을 재배하고 농장을 성장시키세요.</p>
+            <span class="card-more-hint">상세보기 →</span>
+          </div>
+          <div class="content-card clickable-card" data-content-key="mining" role="button" tabindex="0">
+            <span>02 · MINING</span>
+            <h3>광물 채광</h3>
+            <p>신비로운 광산에서 광석과 보석을 채굴하여 장비를 제작하고 강화하세요.</p>
+            <span class="card-more-hint">상세보기 →</span>
+          </div>
+          <div class="content-card clickable-card" data-content-key="fishing" role="button" tabindex="0">
+            <span>03 · FISHING</span>
+            <h3>별빛 낚시</h3>
+            <p>시간대와 날씨에 따라 달라지는 고유 어종을 낚아 도감을 완성하세요.</p>
+            <span class="card-more-hint">상세보기 →</span>
+          </div>
+          <div class="content-card clickable-card" data-content-key="hunting" role="button" tabindex="0">
+            <span>04 · HUNTING</span>
+            <h3>필드 사냥</h3>
+            <p>필드 몬스터를 공략하고 전리품을 모아 모험 장비를 갖추세요.</p>
+            <span class="card-more-hint">상세보기 →</span>
+          </div>
+          <div class="content-card clickable-card" data-content-key="cooking" role="button" tabindex="0">
+            <span>05 · COOKING</span>
+            <h3>미식 요리</h3>
+            <p>직접 수확한 재료로 요리를 제작하고 모험에 도움이 되는 버프를 얻으세요.</p>
+            <span class="card-more-hint">상세보기 →</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- [VIEW 2] 공지사항 -->
+    <section id="view-notices" class="content-section" hidden>
+      <div class="section-heading">
+        <span>ANNOUNCEMENTS</span>
+        <h2>공지사항</h2>
+        <p>전체공지, 서버운영방침, 패치노트를 확인할 수 있습니다.</p>
+      </div>
+      <div id="spaNoticeRoot" class="notice-board-shell"></div>
+    </section>
+
+    <!-- [VIEW 3] 고객센터 (문의) -->
+    <section id="view-support" class="content-section" hidden>
+      <div class="section-heading">
+        <span>CUSTOMER SUPPORT</span>
+        <h2>고객센터</h2>
+        <p id="spaSupportSubtitle">1:1 문의를 작성하고 실시간 채팅으로 상담할 수 있습니다.</p>
+      </div>
+      <div id="spaSupportRoot" class="notice-board-shell"></div>
+    </section>
+
+    <!-- [VIEW 4] 이벤트 -->
+    <section id="view-events" class="content-section" hidden>
+      <div class="section-heading">
+        <span>EVENTS</span>
+        <h2>이벤트</h2>
+        <p>인게임, 홈페이지, 시즌 이벤트를 확인하세요.</p>
+      </div>
+      <div id="spaEventRoot" class="notice-board-shell"></div>
+    </section>
+
+    <!-- [VIEW] 유저소통 -->
+    <section id="view-community" class="content-section" hidden>
+      <div class="section-heading">
+        <span>COMMUNITY</span>
+        <h2>유저소통</h2>
+        <p>자유게시판, 아이디어 게시판과 #해시태그 검색으로 모험가들과 소통하세요.</p>
+      </div>
+      <div id="spaCommunityRoot" class="notice-board-shell"></div>
+    </section>
+
+    <!-- [VIEW] STAFF GUIDE -->
+    <section id="view-staff-guide" class="content-section" hidden>
+      <div class="section-heading">
+        <span>STAFF GUIDE</span>
+        <h2>GUIDE 안내 지침</h2>
+        <p id="spaGuideSubtitle">운영 및 안내 지침을 확인합니다.</p>
+      </div>
+      <div id="spaGuideBlocked" class="empty-state" hidden>GUIDE 이상 권한이 있는 로그인 사용자만 열람할 수 있습니다.</div>
+      <div id="spaGuideContent" hidden></div>
+    </section>
+
+    <!-- [VIEW] ADMIN -->
+    <section id="view-admin" class="content-section" hidden>
+      <div class="section-heading">
+        <span>ADMINISTRATION</span>
+        <h2>서버운영진 관리실</h2>
+        <p id="spaAdminSubtitle">운영 실적 및 비공개 기록지를 관리합니다.</p>
+      </div>
+      <div id="spaAdminBlocked" class="empty-state" hidden>GM 권한이 있는 로그인 사용자만 열람할 수 있습니다.</div>
+      <div id="spaAdminContent" hidden></div>
+    </section>
+
+    <!-- [VIEW 5] 게임가이드 -->
+    <section id="view-guide" class="content-section" hidden>
+      <div class="section-heading">
+        <span>GAME GUIDE</span>
+        <h2>게임가이드</h2>
+        <p>셀레리아팜 플레이에 필요한 핵심 가이드를 안내합니다.</p>
+      </div>
+      <div class="content-grid">
+        <div class="content-card">
+          <span>01 · START</span>
+          <h3>서버 접속 및 시작하기</h3>
+          <p>계정 연동 후 튜토리얼 마을에서 기본 농기구와 씨앗을 지급받아 농장 생활을 시작할 수 있습니다.</p>
+        </div>
+        <div class="content-card">
+          <span>02 · LIFE</span>
+          <h3>계절 농사 · 채광 · 낚시</h3>
+          <p>계절과 날씨에 따라 달라지는 작물과 어종을 수집하고 광산에서 희귀 광물을 채굴해 장비를 성장시키세요.</p>
+        </div>
+        <div class="content-card">
+          <span>03 · COMMUNITY</span>
+          <h3>거래 및 마을 생활</h3>
+          <p>수확물과 요리를 상점이나 유저 간 거래로 판매하여 농장을 확장하고 다양한 꾸미기 요소를 해금할 수 있습니다.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 03. FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-logo">SELERIA FARM</div>
+    <div class="footer-socials">
+      <a href="https://open.kakao.com/o/gxT3SY0i" target="_blank" rel="noopener noreferrer" class="footer-social">KAKAO TALK</a>
+      <a href="https://discord.gg/HY9WmudcmS" target="_blank" rel="noopener noreferrer" class="footer-social">DISCORD</a>
+    </div>
+    <p>© 2026 SELERIA FARM. ALL RIGHTS RESERVED.</p>
+  </footer>
+
+  <!-- 04. FLOATING SUPPORT & INQUIRY DRAWER BUTTONS -->
+  <div class="floating-support-group">
+    <button type="button" class="inquiry-list-fab" id="openInquiryDrawerBtn">
+      <span>문의목록</span>
+      <span id="inquiryDrawerCountBadge" hidden>0</span>
+    </button>
+    <button type="button" class="support-button" id="supportBtn" aria-label="고객센터">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="transform: rotate(-18deg);">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- 우측 문의목록 슬라이드 패널 -->
+  <div class="drawer-backdrop" id="inquiryDrawerBackdrop"></div>
+  <aside class="inquiry-drawer" id="inquiryDrawer" aria-hidden="true">
+    <div class="inquiry-drawer-header">
+      <div>
+        <span style="font-size:0.7rem;color:var(--accent);letter-spacing:0.15em;">INQUIRY LIST</span>
+        <h3 style="font-size:1.05rem;">문의목록</h3>
+      </div>
+      <button type="button" id="closeInquiryDrawerBtn" class="modal-close" style="position:static;">×</button>
+    </div>
+    <div class="inquiry-type-tabs" id="inquiryTypeTabs">
+      <button type="button" class="active" data-type="ALL">전체</button>
+      <button type="button" data-type="ETC">기타</button>
+      <button type="button" data-type="RECOVERY">복구</button>
+      <button type="button" data-type="EVENT">이벤트</button>
+      <button type="button" data-type="NOTICE">공지</button>
+      <button type="button" data-type="BUG">버그</button>
+      <button type="button" data-type="CASH">캐시</button>
+    </div>
+    <div class="inquiry-drawer-body" id="inquiryDrawerList">
+      <div class="empty-state">로그인 후 접근 가능한 문의 목록을 확인할 수 있습니다.</div>
+    </div>
+    <div class="inquiry-drawer-footer">
+      <a href="#support" data-spa-view="support" onclick="closeInquiryDrawer()" class="drawer-secondary-btn">고객센터 전체보기</a>
+      <a href="#support" data-spa-view="support" onclick="closeInquiryDrawer()" class="drawer-primary-btn" id="drawerAddInquiryBtn">+ 추가작성</a>
+    </div>
+  </aside>
+
+  <!-- 05. MY PROFILE SIDEBAR -->
+  <div class="profile-backdrop" id="profileBackdrop"></div>
+  <aside class="profile-sidebar" id="profileSidebar" aria-hidden="true">
+    <div class="profile-sidebar-header">
+      <span>MY PROFILE</span>
+      <button type="button" id="closeProfileBtn" aria-label="프로필 닫기">×</button>
+    </div>
+
+    <div class="profile-user-heading">
+      <h2 id="profileNickname">모험가</h2>
+      <span id="profileRoleBadge">MEMBER</span>
+    </div>
+
+    <div class="profile-info-row">
+      <span>Xbox 게이머태그 (아이디)</span>
+      <strong id="profileUsername">-</strong>
+    </div>
+
+    <div class="profile-info-row">
+      <span>닉네임</span>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+        <strong id="profileNicknameText">-</strong>
+        <button type="button" class="nickname-toggle-btn" id="toggleNicknameEditBtn">변경</button>
+      </div>
+      <div class="nickname-edit-box" id="nicknameEditBox" hidden>
+        <input type="text" id="newNicknameInput" placeholder="새 닉네임" maxlength="20" />
+        <button type="button" id="saveNicknameBtn">저장</button>
+      </div>
+    </div>
+
+    <div class="profile-info-row">
+      <span>가입일</span>
+      <strong id="profileCreatedAt">-</strong>
+    </div>
+
+    <div class="profile-management" id="staffQuickMenuSection" hidden>
+      <a href="#admin" data-spa-view="admin" onclick="closeProfileSidebar()" class="sidebar-link-btn">서버운영진 관리실</a>
+      <a href="#admin" data-spa-view="admin" onclick="closeProfileSidebar()" class="sidebar-link-btn" id="openArchiveLinkBtn" hidden>비공개 기록지 열람</a>
+      <a href="#admin" data-spa-view="admin" onclick="closeProfileSidebar()" class="sidebar-link-btn" id="openStatsLinkBtn" hidden>월별 응대 실적</a>
+    </div>
+
+    <div class="profile-management" id="adminMenuSection" hidden>
+      <button type="button" id="openMemberModalBtn">회원 및 권한 관리</button>
+    </div>
+
+    <button type="button" class="logout-button" id="logoutBtn">LOGOUT</button>
+  </aside>
+
+  <!-- 06. LOGIN / REGISTER MODAL -->
+  <div class="modal-overlay" id="authModalOverlay">
+    <div class="auth-modal">
+      <button type="button" class="modal-close" id="closeAuthModalBtn" aria-label="닫기">×</button>
+      <div class="auth-heading">
+        <span>SELERIA ACCOUNT</span>
+        <h2 id="authModalTitle">LOGIN</h2>
+        <p id="authModalDesc">셀레리아팜 계정으로 로그인하세요.</p>
+      </div>
+
+      <div class="auth-tabs">
+        <button type="button" class="active" data-tab="login">LOGIN</button>
+        <button type="button" data-tab="register">REGISTER</button>
+      </div>
+
+      <form id="loginForm">
+        <label for="loginUsername">Xbox 게이머태그 (아이디)</label>
+        <input type="text" id="loginUsername" required autocomplete="username" />
+
+        <label for="loginPassword">비밀번호</label>
+        <input type="password" id="loginPassword" required autocomplete="current-password" />
+
+        <div class="form-message" id="loginMessage"></div>
+        <button type="submit" class="submit-button" id="loginSubmitBtn">LOGIN</button>
+      </form>
+
+      <form id="registerForm" hidden>
+        <label for="regEmail">이메일</label>
+        <div style="display:flex;gap:8px;">
+          <input type="email" id="regEmail" required autocomplete="email" />
+          <button type="button" id="sendCodeBtn">인증받기</button>
+        </div>
+
+        <div id="verifyCodeBox" style="display:none;gap:8px;margin-top:8px;">
+          <input type="text" id="verifyCodeInput" placeholder="인증번호 6자리" maxlength="6" />
+          <button type="button" id="verifyCodeBtn">인증완료</button>
+        </div>
+        <div class="form-message" id="emailVerifyMessage"></div>
+
+        <label for="regUsername">Xbox 게이머태그</label>
+        <input type="text" id="regUsername" required disabled />
+
+        <label for="regNickname">닉네임</label>
+        <input type="text" id="regNickname" required disabled />
+
+        <label for="regPassword">비밀번호</label>
+        <input type="password" id="regPassword" required disabled />
+
+        <label for="regPasswordConfirm">비밀번호 확인</label>
+        <input type="password" id="regPasswordConfirm" required disabled />
+
+        <p class="form-notice">※ 가입 후 Xbox 게이머태그는 변경할 수 없으니 신중히 입력해 주세요.</p>
+        <div class="form-message" id="registerMessage"></div>
+        <button type="submit" class="submit-button" id="registerSubmitBtn" disabled>이메일 인증 후 가입 가능</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 07. ADMIN MEMBER MANAGEMENT MODAL -->
+  <div class="modal-overlay" id="memberModalOverlay">
+    <div class="member-modal">
+      <button type="button" class="modal-close" id="closeMemberModalBtn" aria-label="닫기">×</button>
+      <div class="auth-heading">
+        <span>ADMINISTRATION</span>
+        <h2>MEMBER MANAGEMENT</h2>
+        <p>가입된 회원 목록을 확인하고 권한(등급)을 변경합니다.</p>
+      </div>
+      <div class="form-message" id="memberModalMessage"></div>
+      <div class="member-list" id="memberListContainer"></div>
+    </div>
+  </div>
+
+  <!-- 08. CONTENT DETAIL MODAL -->
+  <div class="modal-overlay" id="contentDetailModalOverlay">
+    <div class="auth-modal">
+      <button type="button" class="modal-close" id="closeContentDetailBtn" aria-label="닫기">×</button>
+      <div class="auth-heading">
+        <span id="contentDetailCode">01 · FARMING</span>
+        <h2 id="contentDetailTitle">계절 농사</h2>
+        <p id="contentDetailSubtitle"></p>
+      </div>
+      <div id="contentDetailBody"></div>
+    </div>
+  </div>
+
+  <!-- 09. SCRIPTS -->
+  <script src="/js/main.js"></script>
+  <script src="/js/spa-router.js"></script>
+</body>
+</html>
